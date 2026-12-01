@@ -6,7 +6,6 @@ const lines = content.split('\n');
 
 function p1() {
     let map = new Map();
-    let top = [];
     for(const line of lines){
         if(map.has(line)){
             map.set(line, map.get(line) + 1);
@@ -14,16 +13,13 @@ function p1() {
             map.set(line, 1);
         }
     }
-    for(const [key, value] of map.entries()){
-        top = [...top, {key, value}];
-    }
-    top.sort((a, b) => b.value - a.value);
-    console.log(top[0].key * top[1].key * top[2].key);
+    let top = Array.from(map);
+    top.sort((a, b) => b[1] - a[1]);
+    console.log(top[0][0] * top[1][0] * top[2][0]);
 }
 
 function p2(){
     let map = new Map();
-    let top = [];
     for(const line of lines){
         if(map.has(line)){
             map.set(line, map.get(line) + 1);
@@ -31,12 +27,10 @@ function p2(){
             map.set(line, 1);
         }
     }
-    for(const [key, value] of map.entries()){
-        top = [...top, {key, value}];
-    }
-    top.sort((a, b) => b.value - a.value);
+    let top = Array.from(map);
+    top.sort((a, b) => b[1] - a[1]);
     let length = top.length
-    console.log(top[length - 1].key * top[length - 2].key * top[length - 3].key);
+    console.log(top[length - 1][0] * top[length - 2][0] * top[length - 3][0]);
 }
 
-p2();
+p1();
